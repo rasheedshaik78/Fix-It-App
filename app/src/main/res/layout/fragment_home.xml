@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Toolbar -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/home_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            android:title="Fix It"
+            android:titleTextColor="@android:color/white" />
+
+        <!-- Welcome Text -->
+        <TextView
+            android:id="@+id/welcome_text"
+            android:layout_below="@id/home_toolbar"
+            android:layout_margin="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hi, how can we help you today?"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Search Bar -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/search_card"
+            android:layout_below="@id/welcome_text"
+            android:layout_margin="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="4dp">
+
+            <EditText
+                android:id="@+id/search_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="Search for a service"
+                android:padding="12dp"
+                android:inputType="text" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Services Section -->
+        <LinearLayout
+            android:id="@+id/services_container"
+            android:layout_below="@id/search_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="80dp"
+            android:padding="16dp">
+
+            <!-- Appliance Services -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Appliance Services"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:rowCount="2"
+                android:alignmentMode="alignMargins"
+                android:rowOrderPreserved="false"
+                android:useDefaultMargins="true">
+
+                <!-- Appliance service cards with IDs -->
+                <include
+                    android:id="@+id/card_ac_service"
+                    layout="@layout/item_service_ac"
+                    android:layout_width="180dp"
+                    android:layout_height="150dp" />
+                <include
+                    android:id="@+id/card_washing_machine"
+                    layout="@layout/item_service_washing_machine"
+                    android:layout_width="180dp"
+                    android:layout_height="150dp" />
+                <include
+                    android:id="@+id/card_refrigerator"
+                    layout="@layout/item_service_refrigerator"
+                    android:layout_width="180dp"
+                    android:layout_height="150dp" />
+                <include
+                    android:id="@+id/card_water_purifier"
+                    layout="@layout/item_service_water_purifier"
+                    android:layout_width="180dp"
+                    android:layout_height="150dp" />
+
+            </GridLayout>
+
+            <!-- Home Repairs -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home Repairs"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:alignmentMode="alignMargins"
+                android:rowOrderPreserved="false"
+                android:useDefaultMargins="true">
+
+                <!-- Home repair service cards with IDs -->
+                <include
+                    android:id="@+id/card_plumber"
+                    layout="@layout/item_service_plumber"
+                    android:layout_width="180dp"
+                    android:layout_height="150dp" />
+                <include
+                    android:id="@+id/card_electrician"
+                    layout="@layout/item_service_electrician"
+                    android:layout_width="180dp"
+                    android:layout_height="150dp" />
+                <include
+                    android:id="@+id/card_carpenter"
+                    layout="@layout/item_service_carpenter"
+                    android:layout_width="180dp"
+                    android:layout_height="150dp" />
+                <include
+                    android:id="@+id/card_lock_repair"
+                    layout="@layout/item_service_lock_repair"
+                    android:layout_width="180dp"
+                    android:layout_height="150dp" />
+
+            </GridLayout>
+
+        </LinearLayout>
+
+        <!-- Speed Dial FAB -->
+        <com.leinardi.android.speeddial.SpeedDialView
+            android:id="@+id/fab_speed_dial"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentEnd="true"
+            android:layout_margin="16dp"
+            app:sdMainFabClosedSrc="@drawable/ic_add"
+            app:sdMainFabOpenedSrc="@drawable/ic_close"
+            app:sdOverlayLayout="@android:color/transparent" />
+
+    </RelativeLayout>
+</ScrollView>
